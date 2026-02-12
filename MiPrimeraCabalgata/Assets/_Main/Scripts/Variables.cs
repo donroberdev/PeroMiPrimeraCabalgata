@@ -1,23 +1,21 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-
+using TMPro;
 public class Variables : MonoBehaviour
 {
     //Declarar variables
 
-    string myName = "Roberto";
+    public string myName = "Roberto28";
+    public int edad = 29;
 
-    // Start is called before the first frame update
-    void Start()
-    {
-        Debug.Log("Hola " + myName);
-        
-    }
+    [SerializeField] private TMP_InputField _inputfield;
+    [SerializeField] private TMP_Text _saludo;
+    
 
     // Update is called once per frame
     void Update()
     {
-        Debug.Log("Hola Mundo UpDate() !!");
+        myName = _inputfield.text;
+        _saludo.text = "Hola " + myName;
+    
     }
 }
